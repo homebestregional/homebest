@@ -1,4 +1,5 @@
-"""Draws the Christmas decorations as small SVG files in public/season/.
+"""Draws the small SVG Christmas pieces in public/season/ (snow drift,
+snowflakes, holly). The photo-style art (*.webp) was made in Higgsfield.
 
 Run: python3 scripts/christmas-art.py
 Everything is vector, so it stays sharp on every screen and the whole set
@@ -348,13 +349,8 @@ def drift():
     save('drift.svg', W, H, body, d)
 
 
-garland()
-bells()
-santa_hat()
-tree()
-snowman()
-forest()
-drift()
+
+
 
 
 # 8. Faint snowflakes that sit on the dark banner card -------------------

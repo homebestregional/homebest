@@ -30,11 +30,14 @@ export default async function HomePage() {
   const plain = bySlug('water-purifier-filtration-2000')
   const spare = bySlug('replacement-filters')
   const picks = [uv, plain].filter(Boolean).slice(0, 2)
+  const festive = isChristmas()
   const slides = []
   if (picks.length) {
     slides.push({
       key: 'water',
-      ticker: ['Festive season offer', '10% off 2,000 L/h water purifiers', 'For a limited time only'],
+      ticker: festive
+        ? ['Festive season offer \u2013 10% off', 'Shop now and enjoy the Christmas savings!']
+        : ['Festive season offer', '10% off 2,000 L/h water purifiers', 'For a limited time only'],
       tags: [
         { label: 'Hot pick', tone: 'solid' },
         { label: 'Top selling', tone: 'outline' },
@@ -44,7 +47,9 @@ export default async function HomePage() {
       title: 'Water',
       accent: 'Purifier',
       line: 'Take out the mud, the rust and the germs. Then drink without worry.',
-      deal: { pct: '10%', title: 'Festive season deal on water purifiers', note: 'Filtration only and filtration with UV. Limited stock.', sealNote: 'Festive deal' },
+      deal: festive
+        ? { pct: '10%', title: 'Festive season deal on water purifiers', note: 'For clean and safe drinking water this Christmas!', sealNote: 'Limited time' }
+        : { pct: '10%', title: 'Festive season deal on water purifiers', note: 'Filtration only and filtration with UV. Limited stock.', sealNote: 'Festive deal' },
       cta: 'Grab the deal',
       href: water ? '/category/' + water.slug : '/shop',
       link2: { label: 'See all water purifiers', href: water ? '/category/' + water.slug : '/shop' },
@@ -75,7 +80,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <PromoBanner slides={slides} festive={isChristmas()} />
+      <PromoBanner slides={slides} festive={festive} />
 
       {/* The home page had no h1. Search engines use it to decide what the
           whole site is about, so it names the registered company. */}

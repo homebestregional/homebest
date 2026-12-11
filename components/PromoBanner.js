@@ -4,7 +4,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { formatKES, hasPrice } from '@/lib/format'
-import { BannerGreeting, BannerSnow, SantaHat } from '@/components/Christmas'
+import { BannerGreeting, BannerSnow, CardSnow, SantaHat } from '@/components/Christmas'
 
 const TURN_MS = 8000
 
@@ -160,6 +160,8 @@ export default function PromoBanner({ slides = [], festive = false }) {
               </article>
             )
           })}
+
+          {festive ? <CardSnow /> : null}
 
           {count > 1 ? (
             <>
