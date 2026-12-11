@@ -4,6 +4,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { formatKES, hasPrice } from '@/lib/format'
+import { BannerGreeting, BannerSnow, CardSnow, SantaHat } from '@/components/Christmas'
 
 const TURN_MS = 8000
 
@@ -35,7 +36,7 @@ function Pick({ product, badge, tabbable }) {
   )
 }
 
-export default function PromoBanner({ slides = [] }) {
+export default function PromoBanner({ slides = [], festive = false }) {
   const [at, setAt] = useState(0)
   const timer = useRef(null)
   const count = slides.length
@@ -59,7 +60,9 @@ export default function PromoBanner({ slides = [] }) {
 
   return (
     <section className="promo" aria-label="Offers">
+      {festive ? <BannerSnow /> : null}
       <div className="container">
+        {festive ? <SantaHat /> : null}
         <div
           className="promo-stage"
           onMouseEnter={() => clearTimeout(timer.current)}
@@ -71,9 +74,11 @@ export default function PromoBanner({ slides = [] }) {
               <article key={s.key} className={'promo-slide' + (on ? ' is-on' : '')} aria-hidden={!on}>
                 {s.ticker ? (
                   <p className="promo-ticker">
+                    {festive ? <b className="xmas-tick" aria-hidden="true">&#127876;</b> : null}
                     {s.ticker.map((t, i) => (
                       <span key={i}>{t}</span>
                     ))}
+                    {festive ? <b className="xmas-tick" aria-hidden="true">&#127873;</b> : null}
                   </p>
                 ) : null}
 
@@ -156,6 +161,8 @@ export default function PromoBanner({ slides = [] }) {
             )
           })}
 
+          {festive ? <CardSnow /> : null}
+
           {count > 1 ? (
             <>
               <button type="button" className="promo-arrow promo-prev" aria-label="Previous offer" onClick={() => show(at - 1)}>
@@ -175,6 +182,7 @@ export default function PromoBanner({ slides = [] }) {
             ))}
           </div>
         ) : null}
+        {festive ? <BannerGreeting /> : null}
       </div>
     </section>
   )
