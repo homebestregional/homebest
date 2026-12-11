@@ -1,0 +1,159 @@
+/* Christmas look. Everything here is scoped under .xmas, which the shop
+   layout only adds while lib/season.js says it is Christmas. Turn that off
+   and none of this applies. Pictures are in public/season/. */
+@import '@fontsource/kaushan-script/latin-400.css';
+
+.xmas { --xmas-red: #d3172a; --xmas-gold: #f2c230; }
+
+/* ---------- Header: garland with lights, bells in the far corners ---------- */
+.xmas .xmas-garland {
+  height: 40px;
+  background: url(/season/garland.svg) repeat-x 0 0 / auto 100%;
+  transition: height .25s ease, opacity .2s ease;
+}
+@media (min-width: 720px) { .xmas .xmas-garland { height: 56px; } }
+.xmas .is-scrolled .xmas-garland { height: 0; opacity: 0; }
+
+.xmas .xmas-bells {
+  display: none; position: absolute; z-index: 3; top: 26px;
+  width: 128px; height: 128px; pointer-events: none;
+  background: url(/season/bells.svg) no-repeat center / contain;
+  transition: opacity .2s ease;
+}
+.xmas .xmas-bells-l { left: 4px; transform: scaleX(-1); }
+.xmas .xmas-bells-r { right: 4px; }
+@media (min-width: 1480px) { .xmas .xmas-bells { display: block; } }
+.xmas .is-scrolled .xmas-bells { opacity: 0; }
+
+/* Category strip: a thin gold line, like ribbon */
+.xmas .header-cats { box-shadow: inset 0 -3px 0 var(--xmas-gold); }
+
+/* ---------- Home banner: snowy winter scene ---------- */
+.xmas .promo {
+  position: relative; overflow: hidden; isolation: isolate;
+  padding: 40px 0 70px;
+  background:
+    url(/season/drift.svg) repeat-x center bottom / 1200px 90px,
+    url(/season/forest.svg) repeat-x center calc(100% - 50px) / 1200px 260px,
+    linear-gradient(180deg, #c9daf0 0%, #dde8f6 45%, #eef4fb 80%, #fff 100%);
+}
+.xmas .promo > .container { position: relative; z-index: 2; }
+@media (max-width: 719px) {
+  .xmas .promo {
+    padding: 34px 0 54px;
+    background:
+      url(/season/drift.svg) repeat-x center bottom / 900px 68px,
+      url(/season/forest.svg) repeat-x center calc(100% - 36px) / 800px 173px,
+      linear-gradient(180deg, #c9daf0 0%, #e3ecf8 60%, #fff 100%);
+  }
+}
+
+/* Faint snowflakes on the dark card */
+.xmas .promo-slide {
+  background:
+    url(/season/flakes.svg) repeat 0 0 / 420px 320px,
+    linear-gradient(135deg, #15215c 0%, #1b2a73 52%, #222f86 100%);
+}
+.xmas .promo-stage { box-shadow: 0 26px 60px rgba(11, 13, 44, .3), 0 0 0 3px rgba(255, 255, 255, .55); }
+
+/* Ticker: tree and gift either side */
+.xmas .xmas-tick { display: none; font-size: 1.05rem; line-height: 1; letter-spacing: 0; }
+@media (min-width: 720px) { .xmas .xmas-tick { display: inline; } }
+
+/* Holly on the first product in the banner */
+.xmas .promo-picks li:first-child .promo-pick-media::after {
+  content: ''; position: absolute; z-index: 2; right: 4px; bottom: 4px;
+  width: 54px; height: 40px;
+  background: url(/season/holly.svg) no-repeat center / contain;
+}
+
+/* Santa hat on the top-left corner of the card */
+.xmas .xmas-hat {
+  position: absolute; z-index: 5; pointer-events: none;
+  top: -30px; left: calc(var(--gutter) - 34px);
+  width: 104px; height: 80px;
+  background: url(/season/santa-hat.svg) no-repeat center / contain;
+  transform: rotate(-16deg);
+}
+@media (min-width: 720px) {
+  .xmas .xmas-hat { top: -40px; left: calc(var(--gutter) - 52px); width: 156px; height: 120px; }
+}
+
+/* Falling snow. Two layers of dots, moved with transform only, so the
+   browser does it on the graphics card and the page stays smooth. */
+.xmas .xmas-snowfall {
+  position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none;
+}
+.xmas .xmas-snowfall::before,
+.xmas .xmas-snowfall::after {
+  content: ''; position: absolute; left: 0; right: 0; top: -320px; bottom: 0;
+  background-image:
+    radial-gradient(circle at 20px 30px, #fff 2.5px, transparent 3.5px),
+    radial-gradient(circle at 90px 110px, #fff 2px, transparent 3px),
+    radial-gradient(circle at 150px 60px, rgba(255,255,255,.9) 3px, transparent 4px);
+  background-size: 180px 160px;
+  animation: xmas-fall 14s linear infinite;
+  opacity: .9;
+}
+.xmas .xmas-snowfall::after {
+  background-size: 260px 320px; opacity: .6;
+  background-position: 60px 0;
+  animation-duration: 22s;
+}
+@keyframes xmas-fall { to { transform: translateY(320px); } }
+@media (prefers-reduced-motion: reduce) {
+  .xmas .xmas-snowfall::before, .xmas .xmas-snowfall::after { animation: none; }
+}
+
+/* Side art: tree on the left, Merry Christmas and a snowman on the right.
+   Only on wide screens, where there is empty space beside the card. */
+.xmas .xmas-side { display: none; }
+@media (min-width: 1500px) {
+  .xmas .xmas-side {
+    display: block; position: absolute; z-index: 1; top: 34px; bottom: 56px;
+    width: min(calc((100% - 1180px) / 2), 340px);
+    background-repeat: no-repeat; background-size: contain; background-position: center bottom;
+    container-type: inline-size;
+  }
+  .xmas .xmas-side-l { right: calc(50% + 590px); background-image: url(/season/tree.svg); }
+  .xmas .xmas-side-r {
+    left: calc(50% + 590px); background-image: url(/season/snowman.svg);
+    background-size: 92% auto; text-align: center;
+  }
+}
+.xmas .xmas-merry {
+  margin: 14% 0 8px;
+  font-family: 'Kaushan Script', cursive; font-size: 16cqw; line-height: 1;
+  color: var(--xmas-red);
+  text-shadow: 0 2px 0 #fff, 0 6px 16px rgba(11, 13, 44, .25);
+}
+.xmas .xmas-merry span { display: block; }
+.xmas .xmas-wish {
+  margin: 0; font-family: var(--font-display); font-weight: 700;
+  font-size: 7cqw; line-height: 1.35; color: var(--brand);
+}
+
+/* On screens without side art the greeting sits under the card instead */
+.xmas .xmas-merry-inline {
+  margin: 14px 0 0; text-align: center;
+  font-family: 'Kaushan Script', cursive; font-size: 1.9rem; line-height: 1.2;
+  color: var(--xmas-red);
+}
+.xmas .xmas-merry-inline span {
+  display: block; font-family: var(--font-display); font-weight: 600;
+  font-size: .9rem; color: var(--brand);
+}
+@media (min-width: 720px) {
+  .xmas .xmas-merry-inline { font-size: 2.3rem; }
+  .xmas .xmas-merry-inline span { display: inline; font-size: 1rem; margin-left: 8px; }
+}
+@media (min-width: 1500px) { .xmas .xmas-merry-inline { display: none; } }
+
+/* ---------- Category cards and footer ---------- */
+.xmas .need { border-top: 3px solid var(--xmas-red); }
+
+.xmas .site-footer { position: relative; padding-top: 74px; }
+.xmas .site-footer::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 46px;
+  background: url(/season/garland.svg) repeat-x 0 0 / auto 100%;
+}

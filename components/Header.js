@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { site } from '@/lib/site'
 import { useCart } from '@/components/CartProvider'
+import { Garland } from '@/components/Christmas'
 import { CartIcon, CloseIcon, MenuIcon, SearchIcon, UserIcon } from '@/components/Icons'
 
 function SearchBar({ idPrefix, categories }) {
@@ -47,7 +48,7 @@ function SearchBar({ idPrefix, categories }) {
   )
 }
 
-export default function Header({ categories = [] }) {
+export default function Header({ categories = [], festive = false }) {
   const { count, ready } = useCart()
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -65,6 +66,7 @@ export default function Header({ categories = [] }) {
 
   return (
     <header className={'site-header' + (scrolled ? ' is-scrolled' : '')}>
+      {festive ? <Garland /> : null}
       <nav className="header-cats" aria-label="Categories">
         <div className="container header-cats-row">
           <Link href="/shop" className="cat-all">

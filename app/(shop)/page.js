@@ -3,6 +3,7 @@ import { site, whatsappLink } from '@/lib/site'
 import { getCategories, getProducts } from '@/lib/data'
 import { ProductGrid } from '@/components/ProductCard'
 import PromoBanner from '@/components/PromoBanner'
+import { isChristmas } from '@/lib/season'
 
 // The root layout sets alternates.canonical to './'. On every other route
 // that resolves to the route's own path, but on the home route it resolved
@@ -74,7 +75,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <PromoBanner slides={slides} />
+      <PromoBanner slides={slides} festive={isChristmas()} />
 
       {/* The home page had no h1. Search engines use it to decide what the
           whole site is about, so it names the registered company. */}
